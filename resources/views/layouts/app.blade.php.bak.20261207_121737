@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+            background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 55%, #bfdbfe 100%);
+            color: #0f172a;
+            min-height: 100vh;
+        }
+        .app-frame { display: flex; min-height: 100vh; width: 100%; }
+        .sidebar {
+            width: 256px; flex-shrink: 0; padding: 22px 15px;
+            background: linear-gradient(180deg, rgba(219, 234, 254, 0.96) 0%, rgba(191, 219, 254, 0.9) 100%);
+            border-right: 1px solid rgba(37, 99, 235, 0.18);
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .brand-box { display: flex; align-items: center; gap: 11px; padding: 4px 10px 20px; }
+        .brand-avatar {
+            width: 40px; height: 40px; border-radius: 13px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: #ffffff; font-weight: 700; font-size: 14px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+        }
+        .brand-name { font-size: 14px; font-weight: 700; color: #0f172a; }
+        .brand-sub { font-size: 11px; color: #475569; }
+        .nav-list { display: flex; flex-direction: column; gap: 5px; }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 13px; border-radius: 12px;
+            text-decoration: none; color: #334155; font-size: 13px; font-weight: 500;
+            transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+        }
+        .nav-item:hover { background: rgba(255, 255, 255, 0.78); color: #1d4ed8; transform: translateX(3px); }
+        .nav-item.active {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: #ffffff; font-weight: 600;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+        .sidebar-foot-link {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: inherit; width: 100%;
+            padding: 6px 8px; border-radius: 12px;
+            transition: background-color 0.18s ease, transform 0.18s ease;
+        }
+        .sidebar-foot-link:hover {
+            background: rgba(255, 255, 255, 0.78);
+            transform: translateX(2px);
+        }
+        .sidebar-foot {
+            padding: 14px 10px 4px;
+            border-top: 1px solid rgba(37, 99, 235, 0.15);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .main-col { flex: 1; min-width: 0; background: rgba(248, 251, 255, 0.92); padding: 24px 28px 40px; }
+        .top-greet { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+        .greet-title { margin: 0; font-size: 21px; font-weight: 700; color: #0f172a; }
+        .greet-date { font-size: 12px; color: #475569; font-weight: 500; }
+        .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+        .soft-card {
+            background: #ffffff; border: 1px solid #dbeafe; border-radius: 16px;
+            padding: 18px 20px; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.06);
+            margin-bottom: 16px;
+        }
+        .kpi-label { font-size: 11px; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+        .kpi-num { font-size: 21px; font-weight: 700; color: #0f172a; margin-top: 6px; }
+        .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #dbeafe; color: #1d4ed8; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 8px 14px; border-radius: 10px; border: 1px solid transparent;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: #ffffff; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer;
+        }
+        .btn:hover { filter: brightness(1.04); }
+        .btn-soft { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+        .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 16px; }
+        .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 14px; }
+        .field { margin-bottom: 12px; }
+        .field label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+        input:not([type="checkbox"]), select, textarea {
+            width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1;
+            border-radius: 10px; font-size: 13px; background: #ffffff; color: #0f172a;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+        }
+        .alert-ok { background: #eff6ff; border: 1px solid #93c5fd; color: #1e40af; padding: 11px 15px; border-radius: 12px; margin-bottom: 16px; font-size: 13px; }
+        .alert-err { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 11px 15px; border-radius: 12px; margin-bottom: 16px; font-size: 13px; }
+        .table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid #e2e8f0; background: #ffffff; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px 13px; text-align: left; border-bottom: 1px solid #eff6ff; font-size: 13px; }
+        th { background: #eff6ff; color: #1e40af; font-weight: 600; font-size: 12px; }
+        @media (max-width: 900px) { .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; } }
+        .app-footer {
+            margin-top: 28px;
+            background: #ffffff;
+            border: 1px solid #dbeafe;
+            border-radius: 16px;
+            padding: 18px 22px;
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .footer-brand { font-size: 14px; font-weight: 700; color: #0f172a; margin: 0 0 4px; }
+        .footer-desc { font-size: 12px; color: #475569; margin: 0 0 6px; }
+        .footer-meta { font-size: 12px; color: #334155; line-height: 1.65; }
+        .footer-right { text-align: right; font-size: 12px; color: #64748b; line-height: 1.65; }
+        @media (max-width: 768px) {
+            .footer-right { text-align: left; }
+        }
+        @media print {
+            .app-footer { display: none; }
+        }
+        @media (max-width: 768px) {
+            .app-frame { flex-direction: column; }
+            .sidebar { width: 100%; padding: 14px; border-right: none; border-bottom: 1px solid rgba(37, 99, 235, 0.16); }
+            .nav-list { flex-direction: row; flex-wrap: wrap; }
+            .sidebar-foot-link {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: inherit; width: 100%;
+            padding: 6px 8px; border-radius: 12px;
+            transition: background-color 0.18s ease, transform 0.18s ease;
+        }
+        .sidebar-foot-link:hover {
+            background: rgba(255, 255, 255, 0.78);
+            transform: translateX(2px);
+        }
+        .sidebar-foot { display: none; }
+            .main-col { padding: 18px 16px 32px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-frame">
+        <aside class="sidebar">
+            <div>
+        <div class="brand-box">
+      <img src="{{ asset('images/hunter-logo1.jpg') }}" alt="Hunter Garage" style="width:100%;height:100%;object-fit:contain;display:block;border-radius:10px;">
+        </div>
+                    
+                    <div>
+                        <div class="brand-name">Hunter Garage</div>
+                    </div>
+                </div>
+                <nav class="nav-list">
+  <a href="{{ route('pembina.dashboard') }}" class="nav-item {{ request()->routeIs('pembina.dashboard') ? 'active' : '' }}">Dashboard Analitik</a>
+  <a href="{{ route('pembina.spareparts.index') }}" class="nav-item {{ request()->routeIs('pembina.spareparts.*') ? 'active' : '' }}">Master Sparepart &amp; HPP</a>
+  <a href="{{ route('pembina.jasa_supplier.index') }}" class="nav-item {{ request()->routeIs('pembina.jasa_supplier.*') ? 'active' : '' }}">Tarif Jasa &amp; Supplier</a>
+  <a href="{{ route('pembina.audit.index') }}" class="nav-item {{ request()->routeIs('pembina.audit.*') ? 'active' : '' }}">Audit &amp; Kartu Stok</a>
+  <a href="{{ route('pembina.pengeluaran.index') }}" class="nav-item {{ request()->routeIs('pembina.pengeluaran.*') ? 'active' : '' }}">Pengeluaran</a>
+  <a href="{{ route('pembina.laporan.index') }}" class="nav-item {{ request()->routeIs('pembina.laporan.*') ? 'active' : '' }}">Laporan</a>
+  <a href="{{ route('pembina.akun.index') }}" class="nav-item {{ request()->routeIs('pembina.akun.*') ? 'active' : '' }}">Kelola Akun</a>
+</nav>
+            </div>
+                        @php
+  $authUser = auth()->user();
+  $profilUrl = ($authUser?->role ?? '') === 'pembina' ? route('pembina.profil.edit') : route('admin.profil.edit');
+  $avatarFile = !empty($authUser?->foto) ? basename((string) $authUser->foto) : null;
+@endphp
+                        @php
+  $authUser = auth()->user();
+  $profilUrl = ($authUser?->role ?? '') === 'pembina' ? route('pembina.profil.edit') : route('admin.profil.edit');
+  $avatarFile = !empty($authUser?->foto) ? basename((string) $authUser->foto) : null;
+@endphp
+                        @php
+  $authUser = auth()->user();
+  $profilUrl = ($authUser?->role ?? '') === 'pembina' ? route('pembina.profil.edit') : route('admin.profil.edit');
+  $avatarFile = !empty($authUser?->foto) ? basename((string) $authUser->foto) : null;
+@endphp
+                        @php
+  $authUser = auth()->user();
+  $profilUrl = ($authUser?->role ?? '') === 'pembina' ? route('pembina.profil.edit') : route('admin.profil.edit');
+  $avatarFile = !empty($authUser?->foto) ? basename((string) $authUser->foto) : null;
+@endphp
+            @php
+  $authUser = auth()->user();
+  $profilUrl = ($authUser?->role ?? '') === 'pembina' ? route('pembina.profil.edit') : route('admin.profil.edit');
+  $avatarFile = !empty($authUser?->foto) ? basename((string) $authUser->foto) : null;
+@endphp
+            <div class="sidebar-foot" style="padding:12px;border-top:1px solid #dbeafe;display:flex;align-items:center;gap:10px;"><div style="width:36px;height:36px;border-radius:10px;overflow:hidden;background:#ffffff;border:1px solid #bfdbfe;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="{{ asset('images/hunter-logo1.jpg') }}" alt="Hunter Garage" style="width:100%;height:100%;object-fit:contain;display:block;border-radius:10px;"></div><div><div style="font-size:12px;font-weight:700;color:#0f172a;">Hunter Garage</div><div style="font-size:11px;color:#475569;">Role: {{ strtoupper($role ?? 'PEMBINA }}</div></div></div>
+</aside>
+
+        <main class="main-col">
+            <div class="top-greet">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <span class="badge">{{ strtoupper($role) }}</span>
+          <div class="greet-date">{{ now()->translatedFormat("l, d M Y") }}</div>
+                <div class="alert-ok">{{ session('success }}</div>
+            @endif
+            @if($errors->any())
+                <div class="alert-err">
+                    @foreach($errors->all() as $err)
+                        <div>{{ $err }}</div>
+                    @endforeach
+                </div>
+            @endif
+
+            @yield('content
+
+            @php
+                $jamMenit = (int) now()->format('Hi;
+                $sedangBuka = ($jamMenit >= 800 && $jamMenit <= 2200);
+            @endphp
+            <footer class="app-footer">
+                <div>
+                    <p class="footer-brand">Bengkel Hunter Garage &amp; Hunter Shop</p>
+                    <p class="footer-desc">Spesialis Sparepart Motor &amp; Perbaikan</p>
+                    <div class="footer-meta">
+                        <div><strong>Alamat:</strong> Jalan Taruna Praja Raya, Banjarbaru Utara</div>
+                        <div>
+                            <strong>Jam Buka:</strong> 08:00 – 22:00
+                            <span class="badge" style="margin-left:6px;">{{ $sedangBuka ? 'Buka Sekarang' : 'Tutup' }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <div><strong>Hunter Garage &amp; Hunter Shop</strong></div>
+                    <div>&copy; {{ date('Y }} Seluruh Hak Cipta Dilindungi</div>
+                </div>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+

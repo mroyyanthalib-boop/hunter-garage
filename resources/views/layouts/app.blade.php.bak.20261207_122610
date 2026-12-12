@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@yield('title', 'Hunter Garage')</title>
+  <style>
+    :root {
+      --bg-page: linear-gradient(135deg, #dbeafe 0%, #eff6ff 50%, #bfdbfe 100%);
+      --glass: rgba(255, 255, 255, 0.90);
+      --white: #ffffff;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+      --blue-200: #bfdbfe;
+      --blue-400: #60a5fa;
+      --blue-500: #3b82f6;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-800: #1e40af;
+      --blue-900: #1e3a8a;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(37, 99, 235, 0.16);
+      --border-strong: rgba(37, 99, 235, 0.28);
+      --shadow-card: 0 12px 30px rgba(30, 58, 138, 0.08);
+      --shadow-hover: 0 16px 34px rgba(37, 99, 235, 0.14);
+      --shadow-btn: 0 8px 18px rgba(37, 99, 235, 0.26);
+      --r-xl: 20px;
+      --r-lg: 15px;
+      --r-md: 11px;
+      --r-sm: 9px;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-frame {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: 268px;
+      flex-shrink: 0;
+      padding: 24px 16px;
+      background: linear-gradient(180deg, rgba(219, 234, 254, 0.97) 0%, rgba(191, 219, 254, 0.93) 100%);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 6px 0 28px rgba(37, 99, 235, 0.07);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 10px 20px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-600) 100%);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-btn);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 16.5px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 11px 15px;
+      border-radius: var(--r-md);
+      text-decoration: none;
+      color: var(--blue-900);
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.85);
+      transform: translateX(4px);
+      color: var(--blue-700);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-600) 100%);
+      color: var(--white);
+      font-weight: 700;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .sidebar-foot {
+      display: none;
+    }
+
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      padding: 22px 28px 42px;
+      animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .top-greet {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding: 14px 20px;
+      border-radius: var(--r-xl);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      color: var(--blue-700);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .greet-date {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .btn, button, input[type="submit"] {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 0;
+      border-radius: var(--r-sm);
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-600) 100%);
+      color: var(--white);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-soft {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-soft:hover {
+      background: var(--blue-100);
+    }
+
+    .alert-ok {
+      margin-bottom: 18px;
+      padding: 13px 18px;
+      border-radius: var(--r-lg);
+      background: #e0f2fe;
+      border: 1px solid #38bdf8;
+      color: #0369a1;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+    }
+
+    .alert-err {
+      margin-bottom: 18px;
+      padding: 13px 18px;
+      border-radius: var(--r-lg);
+      background: #ffe4e6;
+      border: 1px solid #fb7185;
+      color: #be123c;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Kartu utama pembungkus konten halaman */
+    .main-col > div:not(.top-greet):not(.alert-ok):not(.alert-err),
+    .main-col > section {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .main-col > div:not(.top-greet):not(.alert-ok):not(.alert-err):hover,
+    .main-col > section:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .main-col h1, .main-col h2, .main-col h3, .main-col h4 {
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .main-col h2 {
+      font-size: 19px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .main-col h3 {
+      font-size: 16px;
+      color: var(--blue-900);
+      margin-top: 18px;
+    }
+
+    /* Form rapi per baris label + input */
+    .main-col form > div,
+    .main-col form > p {
+      margin-bottom: 12px;
+    }
+
+    .main-col label {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue-900);
+      margin-bottom: 5px;
+      margin-right: 6px;
+    }
+
+    .main-col input[type="text"],
+    .main-col input[type="number"],
+    .main-col input[type="email"],
+    .main-col input[type="password"],
+    .main-col input[type="date"],
+    .main-col input[type="file"],
+    .main-col select,
+    .main-col textarea {
+      padding: 9px 13px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .main-col input[type="text"]:focus,
+    .main-col input[type="number"]:focus,
+    .main-col input[type="email"]:focus,
+    .main-col input[type="password"]:focus,
+    .main-col input[type="date"]:focus,
+    .main-col select:focus,
+    .main-col textarea:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .main-col button:not(.btn),
+    .main-col input[type="submit"]:not(.btn) {
+      padding: 9px 16px;
+      border-radius: var(--r-sm);
+      border: 0;
+      background: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-600) 100%);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .main-col button:not(.btn):hover,
+    .main-col input[type="submit"]:not(.btn):hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .main-col a:not(.btn):not(.nav-item) {
+      color: var(--blue-700);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 7px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .main-col a:not(.btn):not(.nav-item):hover {
+      background: var(--blue-50);
+      color: var(--blue-900);
+    }
+
+    /* Tabel modern dengan header biru lembut */
+    .main-col table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--white);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.05);
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+
+    .main-col th {
+      text-align: left;
+      padding: 12px 15px;
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      color: var(--blue-900);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .main-col td {
+      padding: 11px 15px;
+      font-size: 13.5px;
+      color: var(--text);
+      border-bottom: 1px solid rgba(37, 99, 235, 0.08);
+      vertical-align: middle;
+    }
+
+    .main-col tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .main-col tbody tr:hover td {
+      background: rgba(239, 246, 255, 0.78);
+    }
+
+    @media (max-width: 900px) {
+      .app-frame {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 16px 14px;
+      }
+      .main-col {
+        padding: 16px 14px 32px;
+      }
+      .main-col > div:not(.top-greet):not(.alert-ok):not(.alert-err),
+      .main-col > section {
+        padding: 18px 16px;
+        border-radius: var(--r-lg);
+      }
+    }
+  </style>
+  @stack('styles')
+</head>
+<body>
+  @php
+    $authUser = auth()->user();
+    $role = $authUser?->role ?? 'admin';
+    $profilUrl = $role === 'pembina' ? route('pembina.profil.edit') : route('admin.profil.edit');
+    $avatarFile = !empty($authUser?->foto) ? basename((string) $authUser->foto) : null;
+  @endphp
+  <div class="app-frame">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-box">
+          <div class="brand-avatar">
+            <img src="{{ asset('images/hunter-logo1.jpg') }}" alt="Hunter Garage" style="width:100%;height:100%;object-fit:contain;display:block;border-radius:11px;">
+          </div>
+          <div>
+            <div class="brand-name">Hunter Garage</div>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          @if($role === 'pembina')
+            <a href="{{ route('pembina.dashboard') }}" class="nav-item {{ request()->routeIs('pembina.dashboard') ? 'active' : '' }}">Dashboard Analitik</a>
+            <a href="{{ route('pembina.spareparts.index') }}" class="nav-item {{ request()->routeIs('pembina.spareparts.*') ? 'active' : '' }}">Master Sparepart &amp; HPP</a>
+            <a href="{{ route('pembina.jasa_supplier.index') }}" class="nav-item {{ request()->routeIs('pembina.jasa_supplier.*') ? 'active' : '' }}">Tarif Jasa &amp; Supplier</a>
+            <a href="{{ route('pembina.audit.index') }}" class="nav-item {{ request()->routeIs('pembina.audit.*') ? 'active' : '' }}">Audit &amp; Kartu Stok</a>
+            <a href="{{ route('pembina.pengeluaran.index') }}" class="nav-item {{ request()->routeIs('pembina.pengeluaran.*') ? 'active' : '' }}">Pengeluaran</a>
+            <a href="{{ route('pembina.laporan.index') }}" class="nav-item {{ request()->routeIs('pembina.laporan.*') ? 'active' : '' }}">Laporan</a>
+            <a href="{{ route('pembina.akun.index') }}" class="nav-item {{ request()->routeIs('pembina.akun.*') ? 'active' : '' }}">Kelola Akun</a>
+          @else
+            <a href="{{ route('admin.dashboard') }}" class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">Dashboard Kasir</a>
+            <a href="{{ route('admin.kasir.index') }}" class="nav-item {{ request()->routeIs('admin.kasir.*') ? 'active' : '' }}">POS &amp; Kasir</a>
+            <a href="{{ route('admin.wo.index') }}" class="nav-item {{ request()->routeIs('admin.wo.*') ? 'active' : '' }}">Work Order &amp; Servis</a>
+          @endif
+          <a href="{{ $profilUrl }}" class="nav-item {{ request()->routeIs('*.profil.*') ? 'active' : '' }}">Profil Akun</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <div class="top-greet">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="badge">{{ strtoupper($role) }}</span>
+          <div class="greet-date">{{ now()->translatedFormat('l, d M Y') }}</div>
+        </div>
+        <form method="POST" action="{{ route('logout') }}" style="margin:0;">
+          @csrf
+          <button type="submit" class="btn btn-soft">Keluar</button>
+        </form>
+      </div>
+
+      @if(session('success'))
+        <div class="alert-ok">{{ session('success') }}</div>
+      @endif
+
+      @if($errors->any())
+        <div class="alert-err">{{ $errors->first() }}</div>
+      @endif
+
+      @yield('content')
+    </main>
+  </div>
+  @stack('scripts')
+</body>
+</html>

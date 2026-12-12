@@ -1,0 +1,99 @@
+<?php
+
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\KasirPosController;
+use App\Http\Controllers\Admin\PelangganMekanikController;
+use App\Http\Controllers\Admin\StokMasukController;
+use App\Http\Controllers\Admin\WorkOrderController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\Pembina\AuditOperasionalController;
+use App\Http\Controllers\Pembina\MasterDataController;
+use App\Http\Controllers\Pembina\PembinaDashboardController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    if (!auth()->check()) {
+        return redirect()->route('login');
+    }
+    return auth()->user()->role === 'pembina'
+        ? redirect()->route('pembina.dashboard')
+        : redirect()->route('admin.dashboard');
+})->name('home');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/kasir', [KasirPosController::class, 'index'])->name('kasir.index');
+    Route::post('/kasir', [KasirPosController::class, 'store'])->name('kasir.store');
+    Route::get('/kasir/{id}/struk', [KasirPosController::class, 'struk'])->name('kasir.struk');
+    Route::get('/work-orders', [WorkOrderController::class, 'index'])->name('wo.index');
+    Route::post('/work-orders', [WorkOrderController::class, 'store'])->name('wo.store');
+    Route::patch('/work-orders/{id}/status', [WorkOrderController::class, 'updateStatus'])->name('wo.status');
+    Route::get('/stok-masuk', [StokMasukController::class, 'index'])->name('stok_masuk.index');
+    Route::post('/stok-masuk', [StokMasukController::class, 'store'])->name('stok_masuk.store');
+    Route::get('/pelanggan-mekanik', [PelangganMekanikController::class, 'index'])->name('pm.index');
+    Route::post('/pelanggans', [PelangganMekanikController::class, 'storePelanggan'])->name('pelanggans.store');
+    Route::post('/mekaniks', [PelangganMekanikController::class, 'storeMekanik'])->name('mekaniks.store');
+    Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
+});
+
+Route::prefix('pembina')->name('pembina.')->middleware(['auth', 'role:pembina'])->group(function () {
+    Route::get('/dashboard', [PembinaDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/spareparts', [MasterDataController::class, 'spareparts'])->name('spareparts.index');
+    Route::get('/spareparts/{id}/detail', [MasterDataController::class, 'showSparepart'])->name('spareparts.show');
+    Route::get('/spareparts/{id}/edit', [MasterDataController::class, 'editSparepart'])->name('spareparts.edit');
+    Route::post('/spareparts', [MasterDataController::class, 'storeSparepart'])->name('spareparts.store');
+    Route::put('/spareparts/{id}', [MasterDataController::class, 'updateSparepart'])->name('spareparts.update');
+    Route::delete('/spareparts/{id}', [MasterDataController::class, 'destroySparepart'])->name('spareparts.destroy');
+    Route::get('/jasa-supplier', [MasterDataController::class, 'jasaSupplier'])->name('jasa_supplier.index');
+    Route::post('/jasa-servis', [MasterDataController::class, 'storeJasa'])->name('jasa.store');
+    Route::delete('/jasa-servis/{id}', [MasterDataController::class, 'destroyJasa'])->name('jasa.destroy');
+    Route::post('/suppliers', [MasterDataController::class, 'storeSupplier'])->name('suppliers.store');
+    Route::delete('/suppliers/{id}', [MasterDataController::class, 'destroySupplier'])->name('suppliers.destroy');
+    Route::get('/audit-stok', [AuditOperasionalController::class, 'auditStok'])->name('audit.index');
+    Route::post('/stock-opname', [AuditOperasionalController::class, 'storeOpname'])->name('opname.store');
+    Route::get('/pengeluaran', [AuditOperasionalController::class, 'pengeluaran'])->name('pengeluaran.index');
+    Route::post('/pengeluaran', [AuditOperasionalController::class, 'storePengeluaran'])->name('pengeluaran.store');
+    Route::delete('/pengeluaran/{id}', [AuditOperasionalController::class, 'destroyPengeluaran'])->name('pengeluaran.destroy');
+    Route::get('/laporan', [AuditOperasionalController::class, 'laporan'])->name('laporan.index');
+    Route::get('/laporan/export-csv', [AuditOperasionalController::class, 'exportCsv'])->name('laporan.csv');
+    Route::get('/akun', [AuditOperasionalController::class, 'akun'])->name('akun.index');
+    Route::post('/akun', [AuditOperasionalController::class, 'storeAkun'])->name('akun.store');
+    Route::patch('/akun/{id}/toggle', [AuditOperasionalController::class, 'toggleAkun'])->name('akun.toggle');
+    Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
+});
+
+Route::middleware(['auth'])->group(function () {
+});
+
+
+Route::middleware(['auth'])->group(function () {
+});
+
+
+Route::middleware(['auth'])->withoutMiddleware(['role', 'isAdmin', 'isPembina', 'admin', 'pembina'])->group(function () {
+});
+
+
+// Clean profil routes
+Route::middleware(['web', 'auth'])->group(function () {
+});
+
+
+
+
+
+
+Route::get('/admin/profil', [\App\Http\Controllers\ProfilController::class, 'edit'])->name('admin.profil.edit');
+Route::any('/admin/profil', [\App\Http\Controllers\ProfilController::class, 'update'])->name('admin.profil.update');
+Route::get('/pembina/profil', [\App\Http\Controllers\ProfilController::class, 'edit'])->name('pembina.profil.edit');
+Route::any('/pembina/profil', [\App\Http\Controllers\ProfilController::class, 'update'])->name('pembina.profil.update');

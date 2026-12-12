@@ -1,0 +1,61 @@
+@extends('layouts.app')
+@section('title', 'Tarif Jasa & Supplier')
+@section('greeting', 'Master Tarif Jasa Servis & Supplier')
+@section('content')
+    <div class="form-grid-2">
+        <div class="soft-card">
+            <h3 style="margin:0 0 10px;font-size:15px;">Tarif Jasa Servis</h3>
+            <form method="POST" action="{{ route('pembina.jasa.store') }}">
+                @csrf
+                <div class="field"><label>Kode Jasa</label><input type="text" name="kode_jasa" placeholder="JS-004" required></div>
+                <div class="field"><label>Nama Jasa</label><input type="text" name="nama_jasa" required></div>
+                <div class="field"><label>Tarif (Rp)</label><input type="number" name="tarif" min="0" required></div>
+                <button type="submit" class="btn">Simpan Tarif Jasa</button>
+            </form>
+            <div class="table-wrap" style="margin-top:14px;">
+                <table>
+                    <thead><tr><th>Kode</th><th>Nama Jasa</th><th>Tarif</th><th>Aksi</th></tr></thead>
+                    <tbody>
+                        @foreach($jasas as $j)
+                            <tr>
+                                <td>{{ $j->kode_jasa }}</td>
+                                <td>{{ $j->nama_jasa }}</td>
+                                <td style="font-weight:600;">Rp {{ number_format($j->tarif, 0, ',', '.') }}</td>
+                                <td>
+                                    <form method="POST" action="{{ route('pembina.jasa.destroy', $j->id) }}">@csrf @method('DELETE')<button type="submit" class="btn btn-soft">Hapus</button></form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="soft-card">
+            <h3 style="margin:0 0 10px;font-size:15px;">Data Supplier</h3>
+            <form method="POST" action="{{ route('pembina.suppliers.store') }}">
+                @csrf
+                <div class="field"><label>Nama Supplier</label><input type="text" name="nama_supplier" required></div>
+                <div class="field"><label>Kontak</label><input type="text" name="kontak"></div>
+                <div class="field"><label>Alamat</label><input type="text" name="alamat"></div>
+                <button type="submit" class="btn">Simpan Supplier</button>
+            </form>
+            <div class="table-wrap" style="margin-top:14px;">
+                <table>
+                    <thead><tr><th>Supplier</th><th>Kontak</th><th>Aksi</th></tr></thead>
+                    <tbody>
+                        @foreach($suppliers as $s)
+                            <tr>
+                                <td style="font-weight:600;">{{ $s->nama_supplier }}</td>
+                                <td>{{ $s->kontak ?? '-' }}</td>
+                                <td>
+                                    <form method="POST" action="{{ route('pembina.suppliers.destroy', $s->id) }}">@csrf @method('DELETE')<button type="submit" class="btn btn-soft">Hapus</button></form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+@endsection

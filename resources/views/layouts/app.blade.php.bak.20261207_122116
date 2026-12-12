@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@yield('title', 'Hunter Garage')</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #dbeafe 0%, #eff6ff 52%, #bfdbfe 100%);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-soft: #f0f7ff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --blue-900: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-100: #dbeafe;
+      --border-soft: rgba(37, 99, 235, 0.16);
+      --shadow-sm: 0 4px 14px rgba(30, 58, 138, 0.06);
+      --shadow-md: 0 12px 28px rgba(37, 99, 235, 0.12);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .app-frame {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: 264px;
+      flex-shrink: 0;
+      padding: 22px 16px;
+      background: linear-gradient(180deg, rgba(219, 234, 254, 0.96) 0%, rgba(191, 219, 254, 0.92) 100%);
+      border-right: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 4px 0 24px rgba(37, 99, 235, 0.06);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 10px 22px;
+      border-bottom: 1px solid rgba(37, 99, 235, 0.12);
+      margin-bottom: 16px;
+    }
+
+    .brand-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-600) 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      color: var(--blue-900);
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.78);
+      transform: translateX(3px);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-600) 100%);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+    }
+
+    .sidebar-foot {
+      display: none;
+    }
+
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      padding: 20px 24px 36px;
+    }
+
+    .top-greet {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 13px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      color: var(--blue-700);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .greet-date {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .btn, button, input[type="submit"] {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-600) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.24);
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--blue-700);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-soft:hover {
+      background: var(--blue-100);
+    }
+
+    .alert-ok {
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: #e0f2fe;
+      border: 1px solid #38bdf8;
+      color: #0369a1;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alert-err {
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: #ffe4e6;
+      border: 1px solid #fb7185;
+      color: #be123c;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Polish konten halaman internal secara otomatis */
+    .main-col h1, .main-col h2, .main-col h3 {
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+      margin-top: 0;
+    }
+
+    .main-col input[type="text"],
+    .main-col input[type="number"],
+    .main-col input[type="email"],
+    .main-col input[type="password"],
+    .main-col input[type="date"],
+    .main-col select,
+    .main-col textarea {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      background: var(--surface-solid);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .main-col input:focus,
+    .main-col select:focus,
+    .main-col textarea:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .main-col button:not(.btn),
+    .main-col input[type="submit"]:not(.btn) {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      background: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-600) 100%);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .main-col button:not(.btn):hover,
+    .main-col input[type="submit"]:not(.btn):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+    }
+
+    .main-col table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-top: 12px;
+    }
+
+    .main-col th {
+      text-align: left;
+      padding: 11px 14px;
+      background: #eff6ff;
+      color: var(--blue-900);
+      font-size: 12.5px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .main-col td {
+      padding: 10px 14px;
+      font-size: 13.5px;
+      border-bottom: 1px solid rgba(37, 99, 235, 0.08);
+      vertical-align: middle;
+    }
+
+    .main-col tr:hover td {
+      background: rgba(239, 246, 255, 0.72);
+    }
+
+    @media (max-width: 860px) {
+      .app-frame {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .main-col {
+        padding: 16px 14px 28px;
+      }
+    }
+  </style>
+  @stack('styles')
+</head>
+<body>
+  @php
+    $authUser = auth()->user();
+    $role = $authUser?->role ?? 'admin';
+    $profilUrl = $role === 'pembina' ? route('pembina.profil.edit') : route('admin.profil.edit');
+    $avatarFile = !empty($authUser?->foto) ? basename((string) $authUser->foto) : null;
+  @endphp
+  <div class="app-frame">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-box">
+          <div class="brand-avatar">
+            <img src="{{ asset('images/hunter-logo1.jpg') }}" alt="Hunter Garage" style="width:100%;height:100%;object-fit:contain;display:block;border-radius:11px;">
+          </div>
+          <div>
+            <div class="brand-name">Hunter Garage</div>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          @if($role === 'pembina')
+            <a href="{{ route('pembina.dashboard') }}" class="nav-item {{ request()->routeIs('pembina.dashboard') ? 'active' : '' }}">Dashboard Analitik</a>
+            <a href="{{ route('pembina.spareparts.index') }}" class="nav-item {{ request()->routeIs('pembina.spareparts.*') ? 'active' : '' }}">Master Sparepart &amp; HPP</a>
+            <a href="{{ route('pembina.jasa_supplier.index') }}" class="nav-item {{ request()->routeIs('pembina.jasa_supplier.*') ? 'active' : '' }}">Tarif Jasa &amp; Supplier</a>
+            <a href="{{ route('pembina.audit.index') }}" class="nav-item {{ request()->routeIs('pembina.audit.*') ? 'active' : '' }}">Audit &amp; Kartu Stok</a>
+            <a href="{{ route('pembina.pengeluaran.index') }}" class="nav-item {{ request()->routeIs('pembina.pengeluaran.*') ? 'active' : '' }}">Pengeluaran</a>
+            <a href="{{ route('pembina.laporan.index') }}" class="nav-item {{ request()->routeIs('pembina.laporan.*') ? 'active' : '' }}">Laporan</a>
+            <a href="{{ route('pembina.akun.index') }}" class="nav-item {{ request()->routeIs('pembina.akun.*') ? 'active' : '' }}">Kelola Akun</a>
+          @else
+            <a href="{{ route('admin.dashboard') }}" class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">Dashboard Kasir</a>
+            <a href="{{ route('admin.kasir.index') }}" class="nav-item {{ request()->routeIs('admin.kasir.*') ? 'active' : '' }}">POS &amp; Kasir</a>
+            <a href="{{ route('admin.wo.index') }}" class="nav-item {{ request()->routeIs('admin.wo.*') ? 'active' : '' }}">Work Order &amp; Servis</a>
+          @endif
+          <a href="{{ $profilUrl }}" class="nav-item {{ request()->routeIs('*.profil.*') ? 'active' : '' }}">Profil Akun</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <div class="top-greet">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="badge">{{ strtoupper($role) }}</span>
+          <div class="greet-date">{{ now()->translatedFormat('l, d M Y') }}</div>
+        </div>
+        <form method="POST" action="{{ route('logout') }}" style="margin:0;">
+          @csrf
+          <button type="submit" class="btn btn-soft">Keluar</button>
+        </form>
+      </div>
+
+      @if(session('success'))
+        <div class="alert-ok">{{ session('success') }}</div>
+      @endif
+
+      @if($errors->any())
+        <div class="alert-err">{{ $errors->first() }}</div>
+      @endif
+
+      @yield('content')
+    </main>
+  </div>
+  @stack('scripts')
+</body>
+</html>

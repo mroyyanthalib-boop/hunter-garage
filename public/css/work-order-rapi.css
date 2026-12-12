@@ -1,0 +1,99 @@
+/* ===== Work Order: perapihan tampilan ===== */
+
+/* Form catat kendaraan: grid 2 kolom */
+form:has(textarea) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  align-items: start;
+}
+form:has(textarea) > * {
+  margin: 0 !important;
+  min-width: 0;
+}
+form:has(textarea) label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+form:has(textarea) input,
+form:has(textarea) select,
+form:has(textarea) textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+form:has(textarea) textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Keluhan penuh selebar form */
+form:has(textarea) > :has(textarea) {
+  grid-column: 1 / -1;
+}
+
+/* Tombol submit di kanan bawah */
+form:has(textarea) > button,
+form:has(textarea) > :has(> button) {
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+form:has(textarea) button[type="submit"] {
+  width: auto !important;
+  min-width: 220px;
+  padding: 12px 28px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* Pencarian riwayat plat */
+form:has(input[placeholder*="riwayat"]),
+div:has(> input[placeholder*="riwayat"]) {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+input[placeholder*="riwayat"] {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+/* Tabel */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table th,
+table td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: middle;
+}
+table th {
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+table tbody tr:hover {
+  background: rgba(59, 111, 230, .05);
+}
+table td[colspan] {
+  text-align: center;
+  padding: 28px 16px;
+  opacity: .7;
+}
+
+/* Responsif */
+@media (max-width: 720px) {
+  form:has(textarea) { grid-template-columns: 1fr; }
+  form:has(textarea) button[type="submit"] { width: 100% !important; }
+  form:has(input[placeholder*="riwayat"]),
+  div:has(> input[placeholder*="riwayat"]) { flex-wrap: wrap; }
+}

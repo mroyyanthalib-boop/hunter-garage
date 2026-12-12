@@ -1,0 +1,61 @@
+@extends('layouts.app')
+@section('title', 'Produk & Stok')
+@section('greeting', 'Manajemen Produk & Stok')
+@section('content')
+    <div class="soft-card">
+        <div class="page-header">
+            <div>
+                <h2 class="page-title">Daftar Produk</h2>
+                <p class="page-sub">Kelola katalog produk, harga modal/jual, dan stok tersedia.</p>
+            </div>
+            <a href="{{ route('produks.create') }}" class="btn">+ Tambah Produk</a>
+        </div>
+
+        <form method="GET" action="{{ route('produks.index') }}" style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+            <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari kode, nama produk, atau kategori..." style="flex:1;min-width:220px;">
+            <button type="submit" class="btn btn-sm">Cari</button>
+            @if(request()->filled('q'))
+                <a href="{{ route('produks.index') }}" class="btn btn-sm btn-soft">Reset</a>
+            @endif
+        </form>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Foto</th><th>Kode</th><th>Nama Produk</th><th>Kategori</th>@if(auth()->user()?->role === 'owner')<th>Modal</th>@endif<th>Harga Jual</th><th>Stok</th><th>Aksi</th></tr>
+                </thead>
+                <tbody>
+                    @forelse($produks as $p)
+                        <tr>
+                            <td>
+                                @if($p->foto)
+                                    <img src="{{ asset('images/produk/' . $p->foto) }}" alt="{{ $p->nama_produk }}" style="width:46px;height:46px;object-fit:cover;border-radius:10px;border:1px solid #dbeafe;">
+                                @else
+                                    <span class="badge">No Foto</span>
+                                @endif
+                            </td>
+                            <td style="font-weight:600;color:#2563eb;">{{ $p->kode_produk }}</td>
+                            <td style="font-weight:600;">{{ $p->nama_produk }}</td>
+                            <td>{{ $p->kategori ?? '-' }}</td>
+                            @if(auth()->user()?->role === 'owner')<td>Rp {{ number_format($p->harga_modal, 0, ',', '.') }}</td>@endif
+                            <td style="font-weight:600;">Rp {{ number_format($p->harga_jual, 0, ',', '.') }}</td>
+                            <td><span class="badge">{{ $p->stok }} {{ $p->satuan }}</span></td>
+                            <td style="white-space:nowrap;">
+                                <a href="{{ route('produks.show', $p) }}" class="btn btn-sm btn-soft">Detail</a>
+                                <a href="{{ route('produks.edit', $p) }}" class="btn btn-sm btn-soft">Edit</a>
+                                @if(auth()->user()?->role === 'owner')
+                                <form action="{{ route('produks.destroy', $p) }}" method="POST" style="display:inline;" onsubmit="return confirm('Hapus produk ini?')">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-soft">Hapus</button>
+                                </form>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="8" style="color:#64748b;text-align:center;padding:22px;">Belum ada data produk.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+@endsection

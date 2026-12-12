@@ -1,0 +1,31 @@
+@extends('layouts.app')
+@section('title', 'Tambah Produk')
+@section('greeting', 'Tambah Produk Baru')
+@section('content')
+    <div class="soft-card">
+        <div class="page-header">
+            <div>
+                <h2 class="page-title">Form Tambah Produk</h2>
+                <p class="page-sub">Lengkapi detail produk dan unggah foto bila diperlukan.</p>
+            </div>
+        </div>
+
+        <form action="{{ route('produks.store') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            <div class="form-grid-2">
+                <div class="field"><label>Kode Produk</label><input type="text" name="kode_produk" value="{{ old('kode_produk') }}" placeholder="Contoh: PRD-001" required></div>
+                <div class="field"><label>Nama Produk</label><input type="text" name="nama_produk" value="{{ old('nama_produk') }}" placeholder="Nama produk" required></div>
+                <div class="field"><label>Kategori</label><input type="text" name="kategori" value="{{ old('kategori') }}" placeholder="Contoh: Sparepart / Minuman"></div>
+                <div class="field"><label>Satuan</label><input type="text" name="satuan" value="{{ old('satuan', 'pcs') }}"></div>
+                @if(auth()->user()?->role === 'owner')<div class="field"><label>Harga Modal (Rp)</label><input type="number" name="harga_modal" value="{{ old('harga_modal', 0) }}" min="0" required></div>@endif
+                <div class="field"><label>Harga Jual (Rp)</label><input type="number" name="harga_jual" value="{{ old('harga_jual', 0) }}" min="0" required></div>
+                <div class="field"><label>Stok Awal</label><input type="number" name="stok" value="{{ old('stok', 0) }}" min="0" required></div>
+                <div class="field"><label>Foto Produk</label><input type="file" name="foto" accept="image/*"></div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn">Simpan Produk</button>
+                <a href="{{ route('produks.index') }}" class="btn btn-soft">Batal</a>
+            </div>
+        </form>
+    </div>
+@endsection
